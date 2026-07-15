@@ -2,6 +2,9 @@ import express from "express";
 import helmet from "helmet";
 import path, { dirname } from "path";
 import { fileURLToPath } from "url";
+import router from "./router.js";
+import produtosRouter from "./routes/produtos.js";
+import clientesRouter from "./routes/clientes.js";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -11,15 +14,9 @@ server.use(helmet());
 server.use(express.json());
 server.use(express.static(path.join(__dirname, '../public')));
 
-server.get('/', (req, res) => res.send('página inicial'));
-
-// Rotas dinâmicas
-server.get('/produtos/:id', (req, res) => {
-    // const { id } = req.params;
-    console.log(req.params.id)
-})
-
-
+server.use('/produtos', produtosRouter)
+server.use('/clientes', clientesRouter);
+server.use('/', router);
 
 server.listen(3000, () => {
     console.log('rodando 321')
