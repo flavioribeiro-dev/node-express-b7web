@@ -5,6 +5,7 @@ import { fileURLToPath } from "url";
 import router from "./router.js";
 import produtosRouter from "./routes/produtos.js";
 import clientesRouter from "./routes/clientes.js";
+import comprasRouter from './routes/compras.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -14,8 +15,6 @@ server.use(helmet());
 server.use(express.json());
 server.use(express.static(path.join(__dirname, '../public')));
 
-server.use('/produtos', produtosRouter)
-server.use('/clientes', clientesRouter);
 server.use('/', router);
 
 server.listen(3000, () => {
