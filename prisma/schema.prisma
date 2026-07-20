@@ -1,0 +1,45 @@
+generator client {
+    provider = "prisma-client"
+    output   = "../src/generated/prisma"
+}
+
+datasource db {
+    provider = "mysql"
+}
+
+model Event {
+    id               String @id
+    title            String
+    details          String
+    slug             String @unique(map: "Event_slug_key")
+    maximumAttendees Int
+}
+
+enum Role {
+    ADMIN
+    USER
+}
+
+model User {
+    id        Int      @id @default(autoincrement())
+    status    Boolean  @default(true)
+    createdAt DateTime @default(now())
+    updatedAt DateTime @updatedAt
+    nome      String
+    email     String   @unique(map: "User_email_key")
+    cargo     Role     @default(USER)
+    post      Post[]
+
+    @@map("users")
+}
+
+model Post {
+    id        Int      @id @default(autoincrement())
+    titulo    String
+    subtitulo String? // "?" indica que esse campo é opcional (null)
+    createdAt DateTime @default(now())
+    autorId   Int
+    autor     User     @relation(fields: [autorId], references: [id])
+
+    @@map("posts")
+}
